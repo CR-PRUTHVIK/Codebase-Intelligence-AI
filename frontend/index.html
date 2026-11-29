@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codebase Intelligence — AI Code Assistant</title>
+
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Marked.js for markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ========== SIDEBAR ========== -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Logo -->
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i data-lucide="brain-circuit"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Codebase AI</span>
+                    <span class="logo-subtitle">Intelligence Platform</span>
+                </div>
+            </div>
+
+            <!-- New Chat -->
+            <button id="new-chat-btn" class="btn-new-chat">
+                <i data-lucide="plus"></i>
+                <span>New Conversation</span>
+            </button>
+
+            <!-- Connect Repository -->
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <i data-lucide="git-branch"></i>
+                    <h3>Connect Repository</h3>
+                </div>
+
+                <div class="repo-input-group">
+                    <div class="input-icon-wrapper">
+                        <i data-lucide="link" class="input-icon"></i>
+                        <input
+                            type="text"
+                            id="github-url"
+                            placeholder="https://github.com/user/repo"
+                            spellcheck="false"
+                        >
+                    </div>
+
+                    <button id="connect-repo-btn" class="btn-connect">
+                        <i data-lucide="plug" class="btn-icon"></i>
+                        <span>Connect &amp; Index</span>
+                        <div class="btn-spinner" id="connect-spinner"></div>
+                    </button>
+                </div>
+
+                <div id="connection-status" class="connection-status"></div>
+            </div>
+
+            <!-- Select Project -->
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <i data-lucide="folder-git-2"></i>
+                    <h3>Active Project</h3>
+                </div>
+
+                <div class="select-wrapper">
+                    <select id="repository-select">
+                        <option value="requests">Requests Repository</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <i data-lucide="zap"></i>
+                    <h3>Quick Prompts</h3>
+                </div>
+                <div class="quick-actions">
+                    <button class="quick-action-btn" data-prompt="Explain the architecture of this project">
+                        <i data-lucide="layout-grid"></i>
+                        <span>Architecture overview</span>
+                    </button>
+                    <button class="quick-action-btn" data-prompt="List the main dependencies and what each one does">
+                        <i data-lucide="package"></i>
+                        <span>Dependencies</span>
+                    </button>
+                    <button class="quick-action-btn" data-prompt="Find potential bugs or code smells">
+                        <i data-lucide="bug"></i>
+                        <span>Find issues</span>
+                    </button>
+                    <button class="quick-action-btn" data-prompt="Explain the API endpoints available">
+                        <i data-lucide="route"></i>
+                        <span>API endpoints</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="footer-badge">
+                    <i data-lucide="shield-check"></i>
+                    <span>AI Developer Assistant</span>
+                </div>
+                <p class="footer-version">v1.0.0</p>
+            </div>
+
+        </aside>
+
+        <!-- Mobile sidebar toggle -->
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="panel-left"></i>
+        </button>
+
+
+        <!-- ========== MAIN CHAT AREA ========== -->
+        <main class="chat-container">
+
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <h2>Codebase Intelligence</h2>
+                    <div class="header-breadcrumb" id="header-breadcrumb">
+                        <span class="breadcrumb-separator">/</span>
+                        <span class="breadcrumb-project" id="breadcrumb-project">requests</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">AI Ready</span>
+                    </div>
+                </div>
+            </header>
+
+
+            <!-- Messages -->
+            <section id="chat-messages" class="chat-messages">
+
+                <div class="welcome-screen">
+                    <div class="welcome-icon">
+                        <i data-lucide="code-xml"></i>
+                    </div>
+                    <h1>Understand your codebase.</h1>
+                    <p class="welcome-subtitle">
+                        Connect a GitHub repository, select it, and ask anything about its code.
+                        Get architecture insights, bug analysis, and intelligent explanations.
+                    </p>
+                    <div class="welcome-features">
+                        <div class="feature-card">
+                            <i data-lucide="search-code"></i>
+                            <h4>Code Search</h4>
+                            <p>Semantic search across your entire codebase</p>
+                        </div>
+                        <div class="feature-card">
+                            <i data-lucide="file-code-2"></i>
+                            <h4>Code Explanation</h4>
+                            <p>Understand complex functions and architecture</p>
+                        </div>
+                        <div class="feature-card">
+                            <i data-lucide="git-pull-request"></i>
+                            <h4>Source References</h4>
+                            <p>Every answer cites the exact source files</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Input Area -->
+            <footer class="chat-input-area">
+
+                <div class="input-wrapper">
+
+                    <textarea
+                        id="user-input"
+                        placeholder="Ask a question about your codebase…"
+                        rows="1"
+                    ></textarea>
+
+                    <button id="send-btn" aria-label="Send message">
+                        <i data-lucide="arrow-up"></i>
+                    </button>
+
+                </div>
+
+                <p class="input-note">
+                    <i data-lucide="info" class="note-icon"></i>
+                    Answers are generated using RAG over your selected repository's code.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
